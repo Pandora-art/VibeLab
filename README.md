@@ -1,10 +1,10 @@
 # VibeLab
 
-[![Tests](https://img.shields.io/badge/tests-37%2F37-brightgreen)](tests) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)](https://github.com/Pandora-art/VibeLab/releases)
+[![Tests](https://img.shields.io/badge/tests-37%2F37-brightgreen)](tests) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)](https://github.com/Pandora-art/VibeLab)
 
 **VibeLab — локальный практикум вайбкодинга и API TokenRouter.** Семь коротких модулей, 18 уроков с проверкой, встроенный ИИ-наставник, офлайн-режим, тренажёр чтения кода и песочница запросов к API. Бесплатная ИИ работает без регистрации и без вашего ключа. Всё обучение, прогресс и настройки хранятся на вашем компьютере.
 
-**Репозиторий:** [github.com/Pandora-art/VibeLab](https://github.com/Pandora-art/VibeLab) · **Готовые сборки:** [Releases](https://github.com/Pandora-art/VibeLab/releases)
+**Репозиторий:** [github.com/Pandora-art/VibeLab](https://github.com/Pandora-art/VibeLab) · **Релизы:** [Releases](https://github.com/Pandora-art/VibeLab/releases)
 
 Приложение сделано для Windows 10/11 x64. Установка не требует прав администратора. Ядро следует проверенному подходу МиграФорт: отдельный интерфейс, локальный HTTP-сервер, файловое состояние с резервными копиями и понятная установка в папку пользователя. Исходный код VibeLab самостоятельный; МиграФорт не требуется для работы.
 
@@ -40,7 +40,7 @@
 
 ### Установка
 
-1. Скачайте `VibeLab-Setup-1.3.0.exe` со страницы [Releases](https://github.com/Pandora-art/VibeLab/releases) (или из папки `dist` локальной сборки) и запустите.
+1. Соберите установщик из исходников по разделу [«Сборка из исходников»](#сборка-из-исходников) и запустите `dist\VibeLab-Setup-1.3.0.exe`.
 2. Windows SmartScreen может предупредить о неизвестном издателе, потому что установщик не подписан платным сертификатом. Нажмите «Подробнее» → «Выполнить в любом случае», если вы скачали файл из этого проекта.
 3. Установка идёт в `%LOCALAPPDATA%\VibeLab`, права администратора не нужны.
 4. На рабочем столе и в меню «Пуск» появится ярлык **VibeLab**.
@@ -48,7 +48,7 @@
 
 ### Портативная версия
 
-Скачайте `VibeLab-Portable-1.3.0.zip` со страницы [Releases](https://github.com/Pandora-art/VibeLab/releases), распакуйте целиком в отдельную папку и запустите `VibeLab.exe`. Не запускайте программу изнутри ZIP-архива: Electron должен видеть соседние DLL и папку `resources`.
+Соберите портативный архив по разделу [«Сборка из исходников»](#сборка-из-исходников): `dist\VibeLab-Portable-1.3.0.zip`. Распакуйте его целиком в отдельную папку и запустите `VibeLab.exe`. Не запускайте программу изнутри ZIP-архива: Electron должен видеть соседние DLL и папку `resources`.
 
 Портативная версия использует ту же папку данных `%APPDATA%\VibeLab`, что и установленная. Это позволяет сохранить прогресс при переходе между версиями.
 
@@ -237,7 +237,7 @@ node scripts/verify-installed.mjs "$env:LOCALAPPDATA\VibeLab\VibeLab.exe" --rese
 
 ## Сборка из исходников
 
-Требования: Windows x64, Node.js 22+ (в проекте использовался Node 24), установленный NSIS 3 для установщика, 7-Zip для портативного ZIP, Google Chrome для генерации иконки и UI-аудита. Runtime-зависимостей у приложения нет: сервер использует только встроенные модули Node.js. Для упаковки в `app.asar` сборщику нужен пакет `@electron/asar` в папке `.buildtools` (при чистом клоне выполните `cd .buildtools` и `pnpm install --ignore-scripts` или `npm install --ignore-scripts`). Готовые установщик и portable ZIP лежат в разделах **Releases** репозитория; бинарники не хранятся в git.
+Требования: Windows x64, Node.js 22+ (в проекте использовался Node 24), установленный NSIS 3 для установщика, 7-Zip для портативного ZIP, Google Chrome для генерации иконки и UI-аудита. Runtime-зависимостей у приложения нет: сервер использует только встроенные модули Node.js. Для упаковки в `app.asar` сборщику нужен пакет `@electron/asar` в папке `.buildtools` (при чистом клоне выполните `cd .buildtools` и `pnpm install --ignore-scripts` или `npm install --ignore-scripts`). Бинарники (`dist/`, `output/`, `.runtime/`) не хранятся в git: установщик и portable ZIP собираются локально из исходников; в разделе **Releases** публикуются релизы и исходный код.
 
 ```powershell
 cd VibeLab
