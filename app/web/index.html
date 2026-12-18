@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="VibeLab — локальный практикум вайбкодинга и API TokenRouter с встроенной бесплатной ИИ.">
+    <title>VibeLab — практикум вайбкодинга</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="app-shell" id="app">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#/dashboard" aria-label="VibeLab, на обзор">
+          <img class="brand-mark" src="assets/logo-mark.svg" width="40" height="40" alt="">
+          <span class="brand-copy">
+            <span class="brand-name">VibeLab</span>
+            <span class="brand-tagline">практикум вайбкодинга</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы курса">
+          <a class="nav-item" href="#/dashboard" data-nav="dashboard">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#house"></use></svg>
+            <span>Обзор</span>
+          </a>
+          <a class="nav-item" href="#/learn" data-nav="course">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#path"></use></svg>
+            <span>Обучение</span>
+          </a>
+          <a class="nav-item" href="#/reading" data-nav="reading">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#book-open-text"></use></svg>
+            <span>Чтение кода</span>
+          </a>
+          <a class="nav-item" href="#/mentor" data-nav="mentor">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#chat-circle-dots"></use></svg>
+            <span>Наставник</span>
+          </a>
+          <a class="nav-item" href="#/sandbox" data-nav="sandbox">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#terminal-window"></use></svg>
+            <span>API-песочница</span>
+          </a>
+          <a class="nav-item" href="#/settings" data-nav="settings">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#sliders-horizontal"></use></svg>
+            <span>Настройки</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <section class="side-progress" id="sideProgress" aria-label="Ваш прогресс"></section>
+          <section class="side-progress side-reading" id="sideReading" aria-label="Прогресс чтения кода"></section>
+          <div class="side-local">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="icons/sprite.svg#lock-key"></use></svg>
+            <span>Данные и ключи остаются на этом компьютере</span>
+          </div>
+          <div class="side-version" id="sideVersion">VibeLab 1.3.0</div>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <a class="mobile-brand" href="#/dashboard" aria-label="VibeLab, на обзор">
+            <img src="assets/logo-mark.svg" width="32" height="32" alt="">
+            <span>VibeLab</span>
+          </a>
+          <div class="topbar-left">
+            <span class="topbar-caption" id="topbarCaption">Рабочий стол</span>
+          </div>
+          <div class="topbar-right">
+            <button class="provider-badge" id="providerBadge" type="button" data-go="settings">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="providerBadgeText">Проверяем ИИ…</span>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="icons/sprite.svg#caret-right"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="main" class="main" tabindex="-1">
+          <div class="loading-inline" role="status">
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line skeleton-line-short"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="appLoading" class="loading-screen">
+      <div class="loading-card">
+        <img src="assets/logo-mark.svg" width="56" height="56" alt="">
+        <div class="loading-title">Готовим рабочее место</div>
+        <div class="loading-text">Проверяем локальное ядро и ваш прогресс.</div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

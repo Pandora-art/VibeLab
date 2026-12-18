@@ -1,0 +1,27 @@
+# Node dependencies
+node_modules/
+.pnpm-store/
+.buildtools/node_modules/
+.buildtools/app-stage/
+
+# Local build output and downloaded Electron runtime
+dist/
+.runtime/
+.tmp*/
+.tmp-*/
+output/
+
+# Local secrets and environment
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Logs and OS/editor files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

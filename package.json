@@ -1,0 +1,16 @@
+{
+  "name": "vibelab",
+  "productName": "VibeLab",
+  "version": "1.3.0",
+  "private": true,
+  "description": "VibeLab — локальный практикум вайбкодинга и API TokenRouter",
+  "main": "app/main.cjs",
+  "license": "MIT",
+  "scripts": {
+    "start:web": "node app/server/cli.cjs",
+    "test": "node --test tests/core.test.cjs tests/http.test.cjs",
+    "prepare-runtime": "node scripts/prepare-runtime.cjs",
+    "icons": "node scripts/make-icon.mjs",
+    "build": "node scripts/build.cjs"
+  }
+}
